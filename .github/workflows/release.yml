@@ -3,12 +3,14 @@
 name: release
 
 # Least-privilege ceiling for rubygems-release.yml: contents:write (tag push),
-# id-token:write (OIDC Trusted Publishing). No rubygems-api-key secret = the
+# id-token:write (OIDC Trusted Publishing), pull-requests:write (the bump is
+# opened as a release pull request). No rubygems-api-key secret = the
 # reusable workflow publishes via OIDC Trusted Publishing. No pat_token =
 # github.token for git operations (all deps are public rubygems).
 permissions:
   contents: write
   id-token: write
+  pull-requests: write
 
 on:
   workflow_dispatch:
